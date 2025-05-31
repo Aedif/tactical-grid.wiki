@@ -14,7 +14,9 @@ To run the module without npm/webpack:
 
 TacticalGrid loads code related to 3rd party systems and modules dynamically.
 
-To help maintain it please follow the structure outline in [Module support](#module-support) and [Game System support](#game-system-support)
+To help maintain it please follow the structure outlined in [Module support](#module-support) and [Game System support](#game-system-support)
+
+
 
 ### Module support
 
@@ -69,5 +71,24 @@ Register this new system within `externalSupport.js` inside `registerGameSystem`
 ```
 
 - onInit
-    - This function is called on game 'init'
-    - This is where you'd register `renderActorSheetV2` and any other custom logic 
+    - Called on game 'init'
+    - This is where you'd register `renderActorSheetV2` hooks and any other custom logic related to the game system
+- getTokenRange
+    - Override to return a range in the context of hovering over a Token
+- getItemRange
+    - Override to return a range in the context of hovering over an Item
+- getItemFromMacro
+    - Some game systems allow items to be dragged into the hotbar to create "item macros"
+    - Override this function to process a macro into an item
+
+## RangeHighlightAPI
+
+In majority of cases all the supporting code will want to do is call RangeHighlightAPI's rangeHighlight followed by clearRangeHighlight whenever some system or module specific element is hovered over and hoverd out.
+
+- **Apply Range Highlight on mouseenter**
+    - `RangeHighlightAPI.rangeHighlight`
+    - `RangeHighlightAPI.rangeHighlightItemUuid`
+- **Clear Range Highlight on mouseleave**
+    - `RangeHighlightAPI.clearRangeHighlight`
+    - `RangeHighlightAPI.clearRangeHighlightItemUuid`
+
